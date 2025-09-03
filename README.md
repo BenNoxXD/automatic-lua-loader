@@ -34,16 +34,16 @@ How it works:
 - default = ping
 - Here you can decide what your server will do after the exploit is loaded. You can choose between shutdown and ping. When ping is selected your server will wait until the elfldr isn't running anymore and then start the jailbreak process again. 
 
-4. `-inject=none|etaHEN|kstuff`
+4. `-inject=none|etaHEN|kstuff|both`
 - default = none
-- automatically loads the selected payload
+- automatically loads the selected payloads
 
 
 ## Native installation
 You can just copy and paste the following command into your terminal (eg., via SSH). You can also use this command to update the UMTX & elf_loader payloads. It should be compatible with all Debian-based OSs; it was tested on Ubuntu and Raspberry Pi OS. <br>
 Here is the command syntax, [] = optional: 
 
-`./install.sh -ps5_ip=YOURPS5IP [-killgame=on|off] [-continue=shutdown|ping] [-inject=none|etaHEN|kstuff]`
+`./install.sh -ps5_ip=YOURPS5IP [-killgame=on|off] [-continue=shutdown|ping] [-inject=none|etaHEN|kstuff|both]`
 
 And here is an example install command: 
 <br>

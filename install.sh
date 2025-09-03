@@ -34,6 +34,9 @@ for arg in "$@"; do
         -inject=kstuff)
             inject="kstuff"
             ;;
+        -inject=both)
+            inject="both"
+            ;;
         -docker=on)
             docker="on"
             ;;
@@ -44,7 +47,7 @@ for arg in "$@"; do
             ps5_ip="${arg#*=}"
             ;;
         -h|--help)
-            echo "Usage: ./install.sh -ps5_ip=YOURPS5IP [-killgame=on|off] [-continue=shutdown|ping] [-inject=none|etaHEN|kstuff] [-docker=on|off]"
+            echo "Usage: ./install.sh -ps5_ip=YOURPS5IP [-killgame=on|off] [-continue=shutdown|ping] [-inject=none|etaHEN|kstuff|both] [-docker=on|off]"
             exit 0
             ;;
         *)
@@ -126,23 +129,23 @@ sleep 1 #give the elfldr some time to get ready for the next payload
 EOF
 fi
 
-# inject etaHEN
-if [[ "$inject" == "etaHEN" ]]; 
-then
-mkdir Payloads
-wget -O Payloads/etaHEN.bin $(curl -s https://api.github.com/repos/etaHEN/etaHEN/releases/latest | jq -r '.assets[].browser_download_url')
-cat >> run.sh <<- "EOF"
-socat FILE:Payloads/etaHEN.bin TCP:$(cat ip.txt):9021
-EOF
-fi
-
 # inject kstuff
-if [[ "$inject" == "kstuff" ]]; 
+if [[ "$inject" == "kstuff" || "$inject" == "both" ]];
 then
 mkdir Payloads
 wget https://github.com/EchoStretch/kstuff/releases/latest/download/kstuff.elf -P Payloads
 cat >> run.sh <<- "EOF"
 socat FILE:Payloads/kstuff.elf TCP:$(cat ip.txt):9021
+EOF
+fi
+
+# inject etaHEN
+if [[ "$inject" == "etaHEN" || "$inject" == "both" ]];
+then
+mkdir Payloads
+wget -O Payloads/etaHEN.bin $(curl -s https://api.github.com/repos/etaHEN/etaHEN/releases/latest | jq -r '.assets[].browser_download_url')
+cat >> run.sh <<- "EOF"
+socat FILE:Payloads/etaHEN.bin TCP:$(cat ip.txt):9021
 EOF
 fi
 
